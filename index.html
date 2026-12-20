@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Demo</title>
+    <style>
+        body { background: #eee; }
+        .card { padding: 20px; }
+    </style>
+</head>
+<body>
+    <!-- React Component Example -->
+    <div id="root"></div>
+    <script>
+        function App() {
+            const [count, setCount] = React.useState(0);
+            
+            // Check out the new colors!
+            const handleClick = () => {
+                if (count < 10) {
+                   setCount(count + 1);
+                } else {
+                   console.log("Max count reached");
+                }
+            };
+            
+            return (
+                <div className="card">
+                    <h1 className="text-xl">Count: {count}</h1>
+                    <Button onClick={handleClick} variant="primary" />
+                    <p>Don't worry, be happy.</p>
+                </div>
+            );
+        }
+    </script>
+</body>
+</html>

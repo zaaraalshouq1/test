@@ -10,8 +10,12 @@
 <body>
     <a class="skip-link" href="#main-content">Skip to main content</a>
     <header>
-        <h1>GitTest</h1>
-        <nav role="navigation" aria-label="Main navigation">
+        <h1>Veroon Portfolio Website</h1>
+        <button class="menu-toggle" type="button" aria-controls="main-navigation" aria-expanded="false">
+            <span class="sr-only">Toggle navigation menu</span>
+            <span aria-hidden="true">&#9776;</span>
+        </button>
+        <nav id="main-navigation" role="navigation" aria-label="Main navigation">
             <ul>
                 <li><a href="#about-me">About</a></li>
                 <li><a href="#projects">Projects</a></li>
@@ -20,10 +24,10 @@
             </ul>
         </nav>
     </header>
-    <main id="main-content">
+    <main id="main-content" tabindex="-1">
         <article>
             <h2>Welcome</h2>
-            <p>This is the GitTest project page.</p>
+            <p>This is a Portfolio website</p>
         </article>
         <section id="about-me">
             <h2>About Me</h2>
@@ -31,21 +35,31 @@
         </section>
         <section id="projects">
             <h2>Projects</h2>
-            <article>
-                <h3>Project One</h3>
+            <div class="project-filters" role="group" aria-label="Filter projects">
+                <button type="button" class="filter-button active" data-category="all" aria-pressed="true">All</button>
+                <button type="button" class="filter-button" data-category="web" aria-pressed="false">Web</button>
+                <button type="button" class="filter-button" data-category="design" aria-pressed="false">Design</button>
+            </div>
+            <p class="filter-status sr-only" aria-live="polite"></p>
+            <article class="project-card" data-category="web">
+                <h3>Web Projects</h3>
                 <figure>
-                    <img src="project-one.svg" alt="Project One website preview">
-                    <figcaption>Project One screenshot placeholder</figcaption>
+                    <button class="project-image-button" type="button" aria-label="Open Project One image in a lightbox">
+                        <img src="project-one.svg" alt="Project One website preview" loading="lazy" decoding="async">
+                    </button>
+                    <figcaption>Web Project</figcaption>
                 </figure>
-                <p>Placeholder description for Project One.</p>
+                <p></p>
             </article>
-            <article>
-                <h3>Project Two</h3>
+            <article class="project-card" data-category="design">
+                <h3>Design Projects</h3>
                 <figure>
-                    <img src="project-two.svg" alt="Project Two website preview">
-                    <figcaption>Project Two screenshot placeholder</figcaption>
+                    <button class="project-image-button" type="button" aria-label="Open Project Two image in a lightbox">
+                        <img src="project-two.svg" alt="Project Two website preview" loading="lazy" decoding="async">
+                    </button>
+                    <figcaption>Design Project</figcaption>
                 </figure>
-                <p>Placeholder description for Project Two.</p>
+                <p></p>
             </article>
         </section>
         <section id="skills">
@@ -61,25 +75,34 @@
         </section>
         <section id="contact">
             <h2>Contact</h2>
-            <form action="#" method="post">
+            <form id="contact-form" action="#" method="post" novalidate>
                 <div>
                     <label for="name">Name</label>
-                    <input type="text" id="name" name="name" required>
+                    <input type="text" id="name" name="name" required minlength="2" aria-describedby="name-error">
+                    <span class="field-error" id="name-error" aria-live="polite"></span>
                 </div>
                 <div>
                     <label for="email">Email</label>
-                    <input type="email" id="email" name="email" required>
+                    <input type="email" id="email" name="email" required aria-describedby="email-error">
+                    <span class="field-error" id="email-error" aria-live="polite"></span>
                 </div>
                 <div>
                     <label for="message">Message</label>
-                    <textarea id="message" name="message" rows="5" required></textarea>
+                    <textarea id="message" name="message" rows="5" required minlength="10" aria-describedby="message-error"></textarea>
+                    <span class="field-error" id="message-error" aria-live="polite"></span>
                 </div>
                 <button type="submit">Send Message</button>
+                <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
             </form>
         </section>
     </main>
     <footer>
         <p>&copy; 2026 GitTest</p>
     </footer>
+    <div class="lightbox" id="project-lightbox" role="dialog" aria-modal="true" aria-label="Project image preview" hidden>
+        <button class="lightbox-close" type="button" aria-label="Close image preview">&times;</button>
+        <img class="lightbox-image" alt="">
+    </div>
+    <script src="script.js"></script>
 </body>
 </html>

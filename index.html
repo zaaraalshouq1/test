@@ -1,36 +1,85 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <title>NewDemo3</title>
-    <style>
-        body { background: #eee; }
-        .card { padding: 20px; }
-    </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Explore the developer portfolio of GitTest, including about information, projects, skills, and contact details.">
+    <title>GitTest | Developer Portfolio</title>
+    <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-    <!-- React Component Example -->
-    <div id="root"></div>
-    <script>
-        function App() {
-            const [count, setCount] = React.useState(0);
-            
-            // Check out the new colors!
-            const handleClick = () => {
-                if (count < 10) {
-                   setCount(count + 1);
-                } else {
-                   console.log("Max count reached");
-                }
-            };
-            
-            return (
-                <div className="card">
-                    <h1 className="text-xl">Count: {count}</h1>
-                    <Button onClick={handleClick} variant="primary" />
-                    <p>Don't worry, be happy.</p>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <header>
+        <h1>GitTest</h1>
+        <nav role="navigation" aria-label="Main navigation">
+            <ul>
+                <li><a href="#about-me">About</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main id="main-content">
+        <article>
+            <h2>Welcome</h2>
+            <p>This is the GitTest project page.</p>
+        </article>
+        <section id="about-me">
+            <h2>About Me</h2>
+            <p>I am learning web development and building projects with HTML, CSS, and JavaScript.</p>
+        </section>
+        <section id="projects">
+            <h2>Projects</h2>
+            <article>
+                <h3>Project One</h3>
+                <figure>
+                    <img src="project-one.svg" alt="Project One website preview">
+                    <figcaption>Project One screenshot placeholder</figcaption>
+                </figure>
+                <p>Placeholder description for Project One.</p>
+            </article>
+            <article>
+                <h3>Project Two</h3>
+                <figure>
+                    <img src="project-two.svg" alt="Project Two website preview">
+                    <figcaption>Project Two screenshot placeholder</figcaption>
+                </figure>
+                <p>Placeholder description for Project Two.</p>
+            </article>
+        </section>
+        <section id="skills">
+            <h2>Skills</h2>
+            <ul>
+                <li>HTML and semantic web markup</li>
+                <li>CSS and responsive design</li>
+                <li>JavaScript</li>
+                <li>Git and GitHub</li>
+                <li>Accessibility best practices</li>
+                <li>Debugging and problem-solving</li>
+            </ul>
+        </section>
+        <section id="contact">
+            <h2>Contact</h2>
+            <form action="#" method="post">
+                <div>
+                    <label for="name">Name</label>
+                    <input type="text" id="name" name="name" required>
                 </div>
-            );
-        }
-    </script>
+                <div>
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+                <div>
+                    <label for="message">Message</label>
+                    <textarea id="message" name="message" rows="5" required></textarea>
+                </div>
+                <button type="submit">Send Message</button>
+            </form>
+        </section>
+    </main>
+    <footer>
+        <p>&copy; 2026 GitTest</p>
+    </footer>
 </body>
 </html>
